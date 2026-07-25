@@ -1,0 +1,35 @@
+# Binary
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.out
+
+# Test binary
+*.test
+
+# Go workspace
+go.work
+
+# Go module cache (local project)
+.gocache/
+.gopath/
+
+# Environment
+.env
+.env.*
+
+# Keep example
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db

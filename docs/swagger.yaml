@@ -1,0 +1,188 @@
+basePath: /
+definitions:
+  dto.BuyRequest:
+    properties:
+      amount:
+        example: 500000
+        minimum: 1
+        type: number
+      user_id:
+        example: 1
+        minimum: 1
+        type: integer
+    required:
+    - amount
+    - user_id
+    type: object
+  dto.BuyResponse:
+    properties:
+      gram:
+        example: 0.2571
+        type: number
+      price:
+        example: 1945200
+        type: number
+    type: object
+  dto.PriceResponse:
+    properties:
+      price:
+        example: 1945200
+        type: number
+    type: object
+  dto.SellRequest:
+    properties:
+      gram:
+        example: 1
+        minimum: 0.0001
+        type: number
+      user_id:
+        example: 1
+        minimum: 1
+        type: integer
+    required:
+    - gram
+    - user_id
+    type: object
+  dto.SellResponse:
+    properties:
+      amount:
+        example: 1945200
+        type: number
+    type: object
+  dto.TransactionResponse:
+    properties:
+      amount:
+        example: 500000
+        type: number
+      created_at:
+        example: "2026-07-25T10:00:00+07:00"
+        type: string
+      gram:
+        example: 0.2571
+        type: number
+      id:
+        example: 1
+        type: integer
+      type:
+        example: buy
+        type: string
+      user_id:
+        example: 1
+        type: integer
+    type: object
+  dto.TransactionsResponse:
+    properties:
+      transactions:
+        items:
+          $ref: '#/definitions/dto.TransactionResponse'
+        type: array
+    type: object
+  response.APIError:
+    properties:
+      errors:
+        additionalProperties:
+          type: string
+        type: object
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: Technical Test Backend - HaloGold Digital Gold Investment
+  title: HaloGold API
+  version: "1.0"
+paths:
+  /buy:
+    post:
+      consumes:
+      - application/json
+      description: Buy gold with IDR amount. Gram = amount / gold price.
+      parameters:
+      - description: Buy Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.BuyRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.BuyResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.APIError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.APIError'
+      summary: Buy gold
+      tags:
+      - Transactions
+  /price:
+    get:
+      description: Returns the current gold price per gram in Indonesian Rupiah
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.PriceResponse'
+      summary: Get current gold price
+      tags:
+      - Price
+  /sell:
+    post:
+      consumes:
+      - application/json
+      description: Sell gold by gram amount. Requires sufficient gold balance.
+      parameters:
+      - description: Sell Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/dto.SellRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.SellResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.APIError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.APIError'
+      summary: Sell gold
+      tags:
+      - Transactions
+  /transactions:
+    get:
+      description: Returns all gold buy/sell transactions
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.TransactionsResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.APIError'
+      summary: Get all transactions
+      tags:
+      - Transactions
+swagger: "2.0"
